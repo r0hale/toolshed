@@ -1,6 +1,6 @@
 # Toolshed
 
-219 everyday tools (images, PDF, data, developer, text, design, files, security, media, utilities, business, social, everyday) that run entirely in your browser.
+232 everyday tools (images, PDF, Office (Word, PowerPoint, Excel), data, developer, text, design, files, security, media, utilities, business, social, everyday) that run entirely in your browser.
 
 - No accounts, cookies, analytics or storage. Nothing is uploaded.
 - Dark theme, works on phone and computer, installable, works offline after the first visit.

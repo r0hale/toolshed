@@ -15,6 +15,7 @@
   T.cats = [
     { id: 'images', name: 'Images', c: '#7fb2ff', d: 'Compress, resize, convert, crop, edit and clean up photos.' },
     { id: 'pdf', name: 'PDF', c: '#ff9a8b', d: 'Merge, split, rotate, number, watermark and convert PDFs.' },
+    { id: 'office', name: 'Office', c: '#e8a1ff', d: 'Word, PowerPoint and Excel: merge, split, reorder slides, convert and clean.' },
     { id: 'data', name: 'Data', c: '#7fdca0', d: 'Format and convert JSON, CSV, YAML, XML and SQL.' },
     { id: 'dev', name: 'Developer', c: '#b59bff', d: 'Encoders, decoders, generators, testers and references.' },
     { id: 'text', name: 'Text', c: '#ffd166', d: 'Count, clean, convert, sort and extract text.' },
@@ -65,7 +66,7 @@
     }
   };
 
-  const LIBS = { pdflib: 'vendor/pdf-lib.min.js', pdfjs: 'vendor/pdf.min.js', jszip: 'vendor/jszip.min.js', qr: 'vendor/qrcode.js', barcode: 'vendor/JsBarcode.all.min.js', yaml: 'vendor/js-yaml.min.js', marked: 'vendor/marked.min.js' };
+  const LIBS = { pdflib: 'vendor/pdf-lib.min.js', pdfjs: 'vendor/pdf.min.js', jszip: 'vendor/jszip.min.js', qr: 'vendor/qrcode.js', barcode: 'vendor/JsBarcode.all.min.js', yaml: 'vendor/js-yaml.min.js', marked: 'vendor/marked.min.js', excel: 'vendor/exceljs.min.js' };
   const libCache = {};
   h.lib = name => libCache[name] || (libCache[name] = new Promise((res, rej) => {
     const s = document.createElement('script'); s.src = LIBS[name];
@@ -239,6 +240,9 @@
     ['pdf', f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name)],
     ['csv', f => /csv/.test(f.type) || /\.(csv|tsv)$/i.test(f.name)],
     ['json', f => /json/.test(f.type) || /\.json$/i.test(f.name)],
+    ['docx', f => /wordprocessingml/.test(f.type) || /\.(docx|docm|dotx)$/i.test(f.name)],
+    ['pptx', f => /presentationml/.test(f.type) || /\.(pptx|pptm|potx|ppsx)$/i.test(f.name)],
+    ['xlsx', f => /spreadsheetml/.test(f.type) || /\.(xlsx|xlsm|xltx)$/i.test(f.name)],
     ['zip', f => /zip/.test(f.type) || /\.zip$/i.test(f.name)],
     ['audio', f => /^audio\//.test(f.type) || /\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(f.name)],
     ['video', f => /^video\//.test(f.type) || /\.(mp4|webm|mov|mkv)$/i.test(f.name)],
@@ -246,7 +250,7 @@
   ];
   function home() {
     renderNav('home');
-    const quick = ['image-compress', 'image-resize', 'pdf-merge', 'qr-code', 'password-generator', 'json-formatter', 'unit-converter', 'word-counter', 'image-convert', 'pdf-split', 'timezone-converter', 'tip-split'].filter(id => T.byId[id]);
+    const quick = ['image-compress', 'image-resize', 'pdf-merge', 'qr-code', 'password-generator', 'json-formatter', 'unit-converter', 'word-counter', 'image-convert', 'pdf-split', 'word-merge', 'pptx-merge', 'excel-merge'].filter(id => T.byId[id]);
     const fav = [...T.fav].map(id => T.byId[id]).filter(Boolean);
     const rec = T.recent.map(id => T.byId[id]).filter(Boolean);
     view().innerHTML = `
